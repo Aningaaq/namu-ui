@@ -1,0 +1,10 @@
+/*
+ * namu-ui skin — reserved for overrides on top of upstream shadcn CSS.
+ *
+ * Verified against shadcn 4.13.1: `shadcn/tailwind.css` ships only
+ * keyframes and data-state custom variants — no skin classes. The whole
+ * Toss-flavored look therefore lives in tokens.css values plus each
+ * authored component's own classes, and this file stays empty until an
+ * upstream structural rule actually needs reshaping. Keep it that way:
+ * tokens for values, components for structure.
+ */

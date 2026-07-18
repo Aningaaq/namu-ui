@@ -1,36 +1,84 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# namu-ui
 
-## Getting Started
+한국어 우선 디자인 시스템 — a Korean-first design system distributed as a
+[shadcn registry](https://ui.shadcn.com/docs/registry). Borderless
+surfaces, measured tokens, Pretendard typography, and KR market
+conventions (up=red, down=blue), built on Base UI + Tailwind CSS v4.
 
-First, run the development server:
+You copy the code; you own it. Components install into your project via
+the shadcn CLI and are yours to edit.
+
+## Install
+
+**One-shot foundation** (writes components.json config, full light/dark
+tokens, Korean typography defaults, Pretendard loading):
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# GitHub form — pin to a tag
+npx shadcn@latest add Aningaaq/namu-ui/namu-base#v0.1.0
+
+# or register the namespace once in components.json:
+#   "registries": { "@namu": "https://raw.githubusercontent.com/Aningaaq/namu-ui/v0.1.0/public/r/{name}.json" }
+npx shadcn@latest add @namu/namu-base
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then import the font css at the **top** of your CSS entry:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```css
+@import "../styles/pretendard.css";
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+**Components** (à la carte):
 
-## Learn More
+```bash
+npx shadcn@latest add @namu/button @namu/list-row @namu/market-delta
+```
 
-To learn more about Next.js, take a look at the following resources:
+**Theme only** — restyle an existing shadcn app without swapping
+components:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npx shadcn@latest add @namu/tokens
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+**No React / no Tailwind?** `@namu/core` drops a single framework-free
+stylesheet (`styles/namu-core.css`): tokens + Korean typography defaults +
+helper classes, with automatic OS dark mode. Link it from any HTML page.
 
-## Deploy on Vercel
+## What's inside
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Item | What it is |
+|---|---|
+| `namu-base` | One-install foundation (config + tokens + base styles + font) |
+| `tokens` | Light/dark CSS variables only |
+| `base-styles` | Korean typography element defaults (keep-all, 1.5 line-height, focus floor) |
+| `font-pretendard` | Pretendard Variable v1.3.9 loading (CDN dynamic subset, self-host notes inside) |
+| `core` | Framework-agnostic single stylesheet |
+| `button` `badge` `card` `list-row` `market-delta` | Components (more coming) |
+| `motion` | Easing/duration/spring presets |
+| `format-krw` | ₩12,345,678 and 1,234만원 formatting |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Rules and token semantics: [design.md](design.md). Release checklist:
+[GUIDELINES.md](GUIDELINES.md).
+
+## Development
+
+```bash
+npm install
+npm run dev            # gallery + registry host on :3000
+npm run gen            # tokens.ts → tokens.css / namu-core.css / registry.json
+npm test               # parity + lint + DOM invariants
+npm run registry:build # gen + shadcn build → public/r/
+npm run test:registry  # fixture install against the dev server
+```
+
+Node ≥ 20.9 (`.nvmrc` → 22). All token values originate in
+`registry/namu/tokens.ts`; generated artifacts are committed because
+installs read them raw at git tags.
+
+## Fonts & licenses
+
+Code: [MIT](LICENSE). [Pretendard](https://github.com/orioncactus/pretendard)
+(SIL OFL 1.1) loads via jsDelivr by default — self-hosting instructions
+ship inside `font-pretendard` for projects that restrict third-party
+hosts. Icons: [lucide](https://lucide.dev) (ISC).

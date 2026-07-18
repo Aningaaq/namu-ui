@@ -1,0 +1,41 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "base-styles",
+  "title": "namu base styles",
+  "description": "Korean typography element defaults as CSS injection: word-break keep-all scoped to :lang(ko), overflow-wrap anywhere, 1.5 body line-height, focus-visible floor, .tabular-nums.",
+  "css": {
+    "html": {
+      "-webkit-text-size-adjust": "100%",
+      "font-family": "var(--font-sans)"
+    },
+    "html:lang(ko)": {
+      "word-break": "keep-all"
+    },
+    "body": {
+      "margin": "0",
+      "background": "var(--background)",
+      "color": "var(--foreground)",
+      "font-size": "1rem",
+      "line-height": "var(--lh-body)",
+      "letter-spacing": "var(--tracking-body)",
+      "overflow-wrap": "anywhere"
+    },
+    "h1, h2, h3, h4, h5, h6": {
+      "line-height": "var(--lh-heading)",
+      "letter-spacing": "var(--tracking-heading)",
+      "word-break": "keep-all",
+      "overflow-wrap": "anywhere"
+    },
+    ":where(a, button, input, select, textarea, summary, [tabindex]):focus-visible": {
+      "outline": "2px solid var(--ring)",
+      "outline-offset": "2px"
+    },
+    ".tabular-nums": {
+      "font-variant-numeric": "tabular-nums"
+    },
+    "::selection": {
+      "background": "var(--primary-weak)"
+    }
+  },
+  "type": "registry:item"
+}

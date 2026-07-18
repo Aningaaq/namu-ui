@@ -1,0 +1,14 @@
+/*
+ * Docs-app font loading: self-hosted Pretendard Variable (single file).
+ * Registry consumers get registry/namu/styles/fonts.css (CDN dynamic
+ * subset) instead — that path is exercised by the fixture install test.
+ */
+@font-face {
+  font-family: "Pretendard Variable";
+  font-weight: 45 920;
+  font-style: normal;
+  font-display: swap;
+  src:
+    local("Pretendard Variable"),
+    url("/fonts/PretendardVariable.woff2") format("woff2-variations");
+}

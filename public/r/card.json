@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card",
+  "title": "Card",
+  "description": "Borderless surface card. Light: floating shadow; dark: elevation from the lighter surface. Designed for card-on-wash layouts.",
+  "files": [
+    {
+      "path": "registry/namu/ui/card.tsx",
+      "content": "import { cn } from \"@/registry/namu/lib/utils\";\n\n/**\n * Card — borderless Toss surface. Separation comes from the surface\n * ladder, not strokes: light mode gets --shadow-float-s, dark mode gets\n * elevation from the lighter --card surface (the shadow var resolves to\n * none there). Designed for card-on-wash layouts: put the page on\n * `bg-background-wash`, cards read as sheets of white/#202027.\n */\nfunction Card({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"card\"\n      className={cn(\n        \"flex flex-col gap-4 rounded-lg bg-card text-card-foreground shadow-s\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction CardHeader({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"card-header\"\n      className={cn(\"flex flex-col gap-0.5 px-6 pt-6\", className)}\n      {...props}\n    />\n  );\n}\n\nfunction CardTitle({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"card-title\"\n      className={cn(\"text-t4 font-bold\", className)}\n      {...props}\n    />\n  );\n}\n\nfunction CardDescription({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"card-description\"\n      className={cn(\"text-t6 text-muted-foreground\", className)}\n      {...props}\n    />\n  );\n}\n\nfunction CardContent({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"card-content\"\n      className={cn(\"px-6 pb-6 last:pb-6\", className)}\n      {...props}\n    />\n  );\n}\n\nfunction CardFooter({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"card-footer\"\n      className={cn(\"flex items-center gap-2 px-6 pb-6\", className)}\n      {...props}\n    />\n  );\n}\n\nexport { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

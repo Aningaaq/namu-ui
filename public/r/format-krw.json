@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "format-krw",
+  "title": "KRW formatting",
+  "description": "formatKRW (precise: ₩12,345,678) and formatKRWCompact (glanceable: 1,234만원 / 1.2억원) — KR fintech number conventions.",
+  "files": [
+    {
+      "path": "registry/namu/lib/format-krw.ts",
+      "content": "/**\n * Korean won formatting.\n *\n * Two registers, per KR fintech convention:\n *  - `formatKRW`  — precise/transactional: full digits, 3-digit commas\n *                   (₩12,345,678). Use where exact won matters.\n *  - `formatKRWCompact` — glanceable: 만/억/조 grouping (1,234만원,\n *                   1.2억원). Use for dashboards and headline numbers.\n *\n * Amounts are whole won (KR UIs do not show fractional won).\n */\n\nconst MAN = 10_000;\nconst EOK = 100_000_000;\nconst JO = 1_000_000_000_000;\n\nexport interface FormatKRWOptions {\n  /** \"symbol\" → ₩12,345,678 · \"suffix\" → 12,345,678원 · \"none\" → 12,345,678 */\n  style?: \"symbol\" | \"suffix\" | \"none\";\n  /** Show an explicit \"+\" for positive values (deltas). Default false. */\n  signed?: boolean;\n}\n\nexport function formatKRW(amount: number, opts: FormatKRWOptions = {}): string {\n  const { style = \"symbol\", signed = false } = opts;\n  const whole = Math.round(amount);\n  const sign = whole < 0 ? \"−\" : signed && whole > 0 ? \"+\" : \"\";\n  const digits = Math.abs(whole).toLocaleString(\"ko-KR\");\n  if (style === \"suffix\") return `${sign}${digits}원`;\n  if (style === \"none\") return `${sign}${digits}`;\n  return `${sign}₩${digits}`;\n}\n\nexport interface FormatKRWCompactOptions {\n  /** Significant decimals on the leading unit (default 1): 1.2억원 */\n  decimals?: number;\n  /** Append 원 (default true). */\n  suffix?: boolean;\n  signed?: boolean;\n}\n\nexport function formatKRWCompact(\n  amount: number,\n  opts: FormatKRWCompactOptions = {},\n): string {\n  const { decimals = 1, suffix = true, signed = false } = opts;\n  const whole = Math.round(amount);\n  const sign = whole < 0 ? \"−\" : signed && whole > 0 ? \"+\" : \"\";\n  const abs = Math.abs(whole);\n  const tail = suffix ? \"원\" : \"\";\n\n  const unit = (div: number, label: string) => {\n    const value = abs / div;\n    const rounded =\n      value >= 100 || decimals === 0\n        ? Math.round(value).toLocaleString(\"ko-KR\")\n        : value.toFixed(decimals).replace(/\\.0+$/, \"\");\n    return `${sign}${rounded}${label}${tail}`;\n  };\n\n  if (abs >= JO) return unit(JO, \"조\");\n  if (abs >= EOK) return unit(EOK, \"억\");\n  if (abs >= MAN) return unit(MAN, \"만\");\n  return `${sign}${abs.toLocaleString(\"ko-KR\")}${tail}`;\n}\n",
+      "type": "registry:lib"
+    }
+  ],
+  "type": "registry:lib"
+}

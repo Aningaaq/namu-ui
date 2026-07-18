@@ -1,0 +1,56 @@
+/*
+ * namu-ui base — Korean-first element defaults.
+ * Plain CSS on purpose: shared verbatim between the Tailwind/React world
+ * (imported by app/globals.css) and the framework-agnostic core bundle
+ * (inlined by scripts/build-core.ts). No @apply, no Tailwind syntax.
+ */
+
+html {
+  -webkit-text-size-adjust: 100%;
+  font-family: var(--font-sans);
+}
+
+/* Korean line-breaking: keep-all breaks at spaces (eojeol), never inside a
+ * word. Scoped to :lang(ko) so mixed CJK apps don't overflow JP/ZH text. */
+html:lang(ko) {
+  word-break: keep-all;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 1rem; /* KR accessibility floor: never below 16px for body */
+  line-height: var(--lh-body);
+  letter-spacing: var(--tracking-body);
+  /* Rescues long URLs/English tokens that keep-all would otherwise overflow */
+  overflow-wrap: anywhere;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  line-height: var(--lh-heading);
+  letter-spacing: var(--tracking-heading);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* Focus floor for non-Tailwind consumers; :where() keeps specificity at
+ * zero so component-level focus styles always win. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* Live-updating or column-aligned figures. Pretendard ships `tnum`. */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background: var(--primary-weak);
+}

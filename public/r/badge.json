@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "badge",
+  "title": "Badge",
+  "description": "Pill badge: 16%-alpha tinted background + 700-tone text (weak) or solid fill; primary/success/warning/danger/neutral tones.",
+  "files": [
+    {
+      "path": "registry/namu/ui/badge.tsx",
+      "content": "import { cva, type VariantProps } from \"class-variance-authority\";\n\nimport { cn } from \"@/registry/namu/lib/utils\";\n\n/**\n * Badge — Toss recipe: pill, 16%-alpha tinted background, 700-tone text.\n * `weak` is the default look; `fill` is the solid exception.\n */\nconst badgeVariants = cva(\n  \"inline-flex shrink-0 items-center justify-center gap-1 rounded-full font-semibold whitespace-nowrap select-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3\",\n  {\n    variants: {\n      variant: {\n        weak: \"\",\n        fill: \"\",\n      },\n      tone: {\n        primary: \"\",\n        success: \"\",\n        warning: \"\",\n        danger: \"\",\n        neutral: \"\",\n      },\n      size: {\n        sm: \"h-[18px] px-1.5 text-[11px] leading-none\",\n        md: \"h-[22px] px-2 text-[12px] leading-none\",\n        lg: \"h-[26px] px-2.5 text-t7\",\n      },\n    },\n    compoundVariants: [\n      { variant: \"weak\", tone: \"primary\", className: \"bg-primary/16 text-accent-foreground\" },\n      { variant: \"weak\", tone: \"success\", className: \"bg-success/16 text-success-text\" },\n      { variant: \"weak\", tone: \"warning\", className: \"bg-warning/16 text-warning-text\" },\n      { variant: \"weak\", tone: \"danger\", className: \"bg-destructive/16 text-destructive-strong\" },\n      { variant: \"weak\", tone: \"neutral\", className: \"bg-muted-foreground/16 text-secondary-foreground\" },\n      { variant: \"fill\", tone: \"primary\", className: \"bg-primary text-primary-foreground\" },\n      { variant: \"fill\", tone: \"success\", className: \"bg-success text-primary-foreground\" },\n      { variant: \"fill\", tone: \"warning\", className: \"bg-warning text-primary-foreground\" },\n      { variant: \"fill\", tone: \"danger\", className: \"bg-destructive text-destructive-foreground\" },\n      { variant: \"fill\", tone: \"neutral\", className: \"bg-secondary-foreground text-background\" },\n    ],\n    defaultVariants: {\n      variant: \"weak\",\n      tone: \"primary\",\n      size: \"md\",\n    },\n  },\n);\n\nfunction Badge({\n  className,\n  variant = \"weak\",\n  tone = \"primary\",\n  size = \"md\",\n  ...props\n}: React.ComponentProps<\"span\"> & VariantProps<typeof badgeVariants>) {\n  return (\n    <span\n      data-slot=\"badge\"\n      className={cn(badgeVariants({ variant, tone, size, className }))}\n      {...props}\n    />\n  );\n}\n\nexport { Badge, badgeVariants };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "font-pretendard",
+  "title": "Pretendard font",
+  "description": "Pretendard Variable v1.3.9 (SIL OFL) via CDN dynamic subset — unicode-range slices keep Hangul payloads small. File includes self-hosting instructions for egress-restricted projects.",
+  "files": [
+    {
+      "path": "registry/namu/styles/fonts.css",
+      "content": "/*\n * Pretendard v1.3.9 (SIL OFL 1.1) — variable font, dynamic subset.\n * The subset CSS declares many @font-face blocks with unicode-range so a\n * browser only downloads the Hangul slices a page actually uses\n * (Korean has 11,172 precomposed syllables — never ship them all).\n *\n * Egress note: this pulls from cdn.jsdelivr.net at runtime. For projects\n * that must not call third-party hosts, self-host instead: copy\n * PretendardVariable.woff2 into your public/ dir and replace this file's\n * @import with:\n *\n *   @font-face {\n *     font-family: \"Pretendard Variable\";\n *     font-weight: 45 920;\n *     font-style: normal;\n *     font-display: swap;\n *     src: url(\"/fonts/PretendardVariable.woff2\") format(\"woff2-variations\");\n *   }\n */\n@import url(\"https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css\");\n",
+      "type": "registry:file",
+      "target": "styles/pretendard.css"
+    }
+  ],
+  "docs": "Import styles/pretendard.css at the TOP of your CSS entry: @import \"../styles/pretendard.css\";",
+  "type": "registry:item"
+}

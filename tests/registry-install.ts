@@ -139,7 +139,7 @@ sh("npm install --silent", fixture);
 
 // 4. Install through the CLI
 const addOut = sh(
-  "npx shadcn@4.13.1 add @namu/namu-base @namu/button @namu/badge @namu/card @namu/list-row @namu/market-delta @namu/motion @namu/format-krw @namu/text-field @namu/select @namu/dialog @namu/bottom-sheet @namu/toast @namu/tabs @namu/amount @namu/page-header @namu/article @namu/figure @namu/pull-quote @namu/reader-controls @namu/prose @namu/brand-ink @namu/font-maruburi @namu/design-rules --yes --overwrite",
+  "npx shadcn@4.13.1 add @namu/namu-base @namu/button @namu/badge @namu/card @namu/list-row @namu/market-delta @namu/motion @namu/format-krw @namu/text-field @namu/select @namu/dialog @namu/bottom-sheet @namu/toast @namu/tabs @namu/amount @namu/page-header @namu/article @namu/figure @namu/pull-quote @namu/reader-controls @namu/prose @namu/brand-ink @namu/font-maruburi @namu/design-rules @namu/migration-rules @namu/migrate-skill --yes --overwrite",
   fixture,
 );
 console.log(addOut.split("\n").slice(-6).join("\n"));
@@ -235,6 +235,16 @@ check(
   "brand-ink css injected with dark compound",
   css.includes('[data-brand="ink"]') && css.includes('.dark [data-brand="ink"]'),
 );
+
+// v0.4 migration tooling (~/-rooted dotfile targets)
+const skill = read(".claude/skills/namu-migrate/SKILL.md");
+check("migrate-skill landed in .claude/skills/", skill !== null);
+check("skill has frontmatter name", !!skill?.includes("name: namu-migrate"));
+check(
+  "audit script landed alongside the skill",
+  read(".claude/skills/namu-migrate/scripts/namu-audit.mjs") !== null,
+);
+check("migration-rules landed at project root", read("namu-migration.md") !== null);
 
 console.log(
   failures === 0

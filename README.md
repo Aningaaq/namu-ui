@@ -60,7 +60,26 @@ helper classes, with automatic OS dark mode. Link it from any HTML page.
 | `format-krw` | ₩12,345,678 and 1,234만원 formatting |
 
 Rules and token semantics: [design.md](design.md). Release checklist:
-[GUIDELINES.md](GUIDELINES.md).
+[GUIDELINES.md](GUIDELINES.md). Reading layer + brand axis (`ink` 잉크와
+종이 · `moran` 모란): `@namu/prose`, `@namu/article`, `@namu/brand-*`.
+
+## For LLM agents
+
+This system is built to be consumed by coding agents:
+
+- **MCP**: with the `@namu` namespace in components.json, run
+  `npx shadcn@latest mcp init --client claude` — the agent can then
+  search/view/install every registry item (descriptions state *when* to
+  choose each item, not just what it is).
+- **Grounding docs**: [`/llms.txt`](public/llms.txt) indexes
+  [`/llms/design.md`](public/llms/design.md) (rules),
+  [`/llms/migration.md`](public/llms/migration.md) (translation tables),
+  [`/llms/components.md`](public/llms/components.md) (all items) — served
+  by the docs app and by raw.githubusercontent at any tag.
+- **Migration**: `npx shadcn add @namu/migrate-skill @namu/migration-rules @namu/design-rules`
+  installs a Claude Code skill (`.claude/skills/namu-migrate/`) that
+  migrates an app screen-by-screen with an audit-ratchet gate
+  (`namu-audit.mjs`) and an owner-approved value-mapping ledger.
 
 ## Development
 

@@ -1,0 +1,18 @@
+# namu-ui
+
+> Korean-first design system distributed as a shadcn registry. Borderless
+> surfaces, measured tokens, Pretendard typography, KR market-direction
+> colors (up=red, down=blue), a long-form Korean reading register, and a
+> brand axis (ink/moran). You copy the code; you own it.
+
+## Docs
+
+- [Design rules](/llms/design.md): token semantics, hard rules, axes, reading register, brand rules
+- [Migration rules](/llms/migration.md): value→token and pattern→component translation tables for migrating existing products
+- [Registry items](/llms/components.md): every installable item with its description
+
+## Tooling
+
+- MCP: run `npx shadcn@latest mcp init --client claude` in a consumer project with the @namu registry configured in components.json
+- Migration skill: `npx shadcn add @namu/migrate-skill` installs the namu-migrate skill into .claude/skills/
+- Audit gate: ships with the skill (namu-audit.mjs, baseline ratchet)

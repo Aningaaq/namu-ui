@@ -47,6 +47,10 @@ describe("generated artifacts are in sync with tokens.ts", () => {
     "public/core/namu-core.css",
     "public/core/namu-core-selfhost.css",
     "registry.json",
+    "public/llms.txt",
+    "public/llms/design.md",
+    "public/llms/migration.md",
+    "public/llms/components.md",
   ];
   it("regenerating changes nothing (commit `npm run gen` output)", () => {
     const before = GENERATED.map(read);
@@ -55,6 +59,7 @@ describe("generated artifacts are in sync with tokens.ts", () => {
     execSync("npx tsx scripts/build-prose.ts", { cwd: root, stdio: "pipe" });
     execSync("npx tsx scripts/build-core.ts", { cwd: root, stdio: "pipe" });
     execSync("npx tsx scripts/build-registry.ts", { cwd: root, stdio: "pipe" });
+    execSync("npx tsx scripts/build-llms.ts", { cwd: root, stdio: "pipe" });
     const after = GENERATED.map(read);
     GENERATED.forEach((f, i) => {
       expect(after[i], `${f} was stale — run npm run gen and commit`).toBe(
@@ -152,7 +157,7 @@ describe("reading register", () => {
 
   it("prose scopes keep-all to the container, not globally", () => {
     const prose = read("registry/namu/styles/prose.css");
-    expect(prose).toMatch(/\.prose \{[^}]*word-break: keep-all/s);
+    expect(prose).toMatch(/\.prose \{[^}]*word-break: keep-all/);
   });
 });
 

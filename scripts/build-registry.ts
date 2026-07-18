@@ -212,6 +212,41 @@ const registry = {
       };
     }),
     {
+      name: "migration-rules",
+      type: "registry:item",
+      title: "namu migration rules",
+      description:
+        "The migration translation dictionary: raw value → token tables (colors by ROLE, radii, shadows, motion, typography), pattern → component tables (modal→Dialog, price chip→MarketDelta, article→prose...), consumer-path decision (components vs core CSS), and the structural rules migrations trip on. Pair with the namu-migrate skill.",
+      files: [
+        {
+          path: "MIGRATION.md",
+          type: "registry:file",
+          target: "~/namu-migration.md",
+        },
+      ],
+    },
+    {
+      name: "migrate-skill",
+      type: "registry:item",
+      title: "namu-migrate agent skill",
+      description:
+        "Claude Code skill that migrates a product onto namu-ui screen by screen: bootstrap (path choice, audit baseline, mapping ledger, screen inventory), then per screen — before-screenshots, value mapping with owner-approved ledger, zero-behavior-change transform, audit-ratchet + test gate, visual gate, one commit per screen. Includes the zero-dep namu-audit.mjs gate.",
+      files: [
+        {
+          path: "agent/skills/namu-migrate/SKILL.md",
+          type: "registry:file",
+          target: "~/.claude/skills/namu-migrate/SKILL.md",
+        },
+        {
+          path: "agent/namu-audit.mjs",
+          type: "registry:file",
+          target: "~/.claude/skills/namu-migrate/scripts/namu-audit.mjs",
+        },
+      ],
+      registryDependencies: [],
+      docs: "Also install @namu/migration-rules and @namu/design-rules — the skill reads both from the project root.",
+    },
+    {
       name: "font-maruburi",
       type: "registry:item",
       title: "MaruBuri serif font",

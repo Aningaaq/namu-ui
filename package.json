@@ -11,7 +11,7 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "gen": "tsx scripts/build-tokens.ts && tsx scripts/build-prose.ts && tsx scripts/build-core.ts && tsx scripts/build-registry.ts",
+    "gen": "tsx scripts/build-tokens.ts && tsx scripts/build-prose.ts && tsx scripts/build-core.ts && tsx scripts/build-registry.ts && tsx scripts/build-llms.ts",
     "registry:build": "npm run gen && shadcn build",
     "test": "vitest run",
     "test:registry": "tsx tests/registry-install.ts"

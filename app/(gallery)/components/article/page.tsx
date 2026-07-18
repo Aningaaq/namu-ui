@@ -102,7 +102,7 @@ export default function ArticlePage() {
         <p className="text-t7 text-muted-foreground">
           위 본문 전체가 <code className="text-t7">.prose</code> 하나로
           스타일됩니다 — Tailwind 없이도 namu-core.css의 동일한 레지스터를
-          쓸 수 있습니다 (<a className="text-link underline underline-offset-2" href="/core-demo.html">코어 데모</a>).
+          쓸 수 있습니다 (<a className="text-link underline underline-offset-2" href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/core-demo.html`}>코어 데모</a>).
         </p>
       </div>
     </div>

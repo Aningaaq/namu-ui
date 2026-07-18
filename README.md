@@ -1,7 +1,10 @@
 # namu-ui
 
 한국어 우선 디자인 시스템 — a Korean-first design system distributed as a
-[shadcn registry](https://ui.shadcn.com/docs/registry). Borderless
+[shadcn registry](https://ui.shadcn.com/docs/registry).
+**Gallery: [aningaaq.github.io/namu-ui](https://aningaaq.github.io/namu-ui/)** ·
+vanilla demo: [core-demo](https://aningaaq.github.io/namu-ui/core-demo.html) ·
+agents: [llms.txt](https://aningaaq.github.io/namu-ui/llms.txt) Borderless
 surfaces, measured tokens, Pretendard typography, and KR market
 conventions (up=red, down=blue), built on Base UI + Tailwind CSS v4.
 

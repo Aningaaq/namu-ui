@@ -10,7 +10,7 @@
   font-display: swap;
   src:
     local("Pretendard Variable"),
-    url("/fonts/PretendardVariable.woff2") format("woff2-variations");
+    url("./fonts/PretendardVariable.woff2") format("woff2-variations");
 }
 
 /* MaruBuri — editorial serif (ink brand display + prose-serif). */
@@ -19,7 +19,7 @@
   font-weight: 400;
   font-style: normal;
   font-display: swap;
-  src: url("/fonts/maruburi/MaruBuri-Regular.woff2") format("woff2");
+  src: url("./fonts/maruburi/MaruBuri-Regular.woff2") format("woff2");
 }
 
 @font-face {
@@ -27,7 +27,7 @@
   font-weight: 600;
   font-style: normal;
   font-display: swap;
-  src: url("/fonts/maruburi/MaruBuri-SemiBold.woff2") format("woff2");
+  src: url("./fonts/maruburi/MaruBuri-SemiBold.woff2") format("woff2");
 }
 
 @font-face {
@@ -35,5 +35,5 @@
   font-weight: 700;
   font-style: normal;
   font-display: swap;
-  src: url("/fonts/maruburi/MaruBuri-Bold.woff2") format("woff2");
+  src: url("./fonts/maruburi/MaruBuri-Bold.woff2") format("woff2");
 }

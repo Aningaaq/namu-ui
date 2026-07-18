@@ -6,7 +6,7 @@ import { ReaderControls } from "@/registry/namu/ui/reader-controls";
 export default function ArticlePage() {
   return (
     <div className="-mx-4 md:-mx-6">
-      <div className="mb-2 flex items-center justify-between px-6">
+      <div className="mb-2 flex flex-col gap-3 px-6 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-t7 text-muted-foreground">
           측정된 한국어 읽기 레지스터 — 18px/1.8 · 620px 측폭 · keep-all. 우측
           상단에서 브랜드(잉크=세리프 디스플레이)와 다크 모드를 바꿔보세요.
@@ -19,7 +19,7 @@ export default function ArticlePage() {
         description="퍼널의 언어로는 문장을 담을 수 없다 — 디자인 시스템에 읽기 레지스터를 더한 이유."
         byline={<span className="font-medium text-secondary-foreground">나무</span>}
         date="2026년 7월 18일"
-        className="rounded-lg bg-card py-12 shadow-s"
+        className="rounded-lg bg-card py-8 shadow-s md:py-12"
       >
         <p>
           모바일 금융 앱의 화면은 하나의 결정을 위해 존재합니다. 큰 숫자,

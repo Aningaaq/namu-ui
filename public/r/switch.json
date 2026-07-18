@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "switch",
+  "title": "Switch",
+  "description": "Switch: 48×28 track, secondary-strong → primary, white thumb sliding via transform only (one motion per target); 44px hit area via padding.",
+  "files": [
+    {
+      "path": "registry/namu/ui/switch.tsx",
+      "content": "\"use client\";\n\nimport { Switch as SwitchPrimitive } from \"@base-ui/react/switch\";\n\nimport { cn } from \"@/registry/namu/lib/utils\";\n\n/**\n * Switch — 48×28 track. One motion per target: the track transitions\n * color, the thumb transitions transform. The thumb stays\n * primary-foreground (white in both modes) and carries no shadow.\n * The ::after pad extends the 28px track to a 44px touch target.\n */\nfunction Switch({ className, ...props }: SwitchPrimitive.Root.Props) {\n  return (\n    <SwitchPrimitive.Root\n      data-slot=\"switch\"\n      className={cn(\n        \"peer relative inline-flex h-7 w-12 shrink-0 items-center rounded-full bg-secondary-strong outline-none transition-colors duration-200 ease-out-tds after:absolute after:-inset-x-1 after:-inset-y-2 focus-visible:ring-3 focus-visible:ring-ring/30 disabled:cursor-not-allowed disabled:opacity-40 data-checked:bg-primary\",\n        className,\n      )}\n      {...props}\n    >\n      <SwitchPrimitive.Thumb\n        data-slot=\"switch-thumb\"\n        className=\"pointer-events-none block size-6 translate-x-0.5 rounded-full bg-primary-foreground transition-transform duration-200 ease-out-tds data-checked:translate-x-[22px]\"\n      />\n    </SwitchPrimitive.Root>\n  );\n}\n\nexport { Switch };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

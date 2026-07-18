@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checkbox",
+  "title": "Checkbox",
+  "description": "Checkbox: hairline inset-shadow box that fills primary with a white check; shape square (default) or circle (Korean agreement-list look); 44px touch target, 200ms morph.",
+  "files": [
+    {
+      "path": "registry/namu/ui/checkbox.tsx",
+      "content": "\"use client\";\n\nimport { Checkbox as CheckboxPrimitive } from \"@base-ui/react/checkbox\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { Check } from \"lucide-react\";\n\nimport { cn } from \"@/registry/namu/lib/utils\";\n\n/**\n * Checkbox — the hairline box is an inset shadow, not a border, so the\n * checked morph animates a single pair of properties (bg + shadow color).\n * `shape=\"circle\"` is the Toss 약관동의 agreement-row look.\n * The ::after pad extends the 20px control to a 44px touch target.\n */\nconst checkboxVariants = cva(\n  \"peer relative flex size-5 shrink-0 items-center justify-center bg-transparent shadow-[inset_0_0_0_2px_var(--border)] outline-none transition-[background-color,box-shadow] duration-200 ease-out-tds after:absolute after:-inset-3 focus-visible:ring-3 focus-visible:ring-ring/30 disabled:cursor-not-allowed disabled:opacity-40 data-checked:bg-primary data-checked:text-primary-foreground data-checked:shadow-[inset_0_0_0_2px_var(--primary)]\",\n  {\n    variants: {\n      shape: {\n        square: \"rounded-[6px]\",\n        circle: \"rounded-full\",\n      },\n    },\n    defaultVariants: {\n      shape: \"square\",\n    },\n  },\n);\n\nfunction Checkbox({\n  className,\n  shape = \"square\",\n  ...props\n}: CheckboxPrimitive.Root.Props & VariantProps<typeof checkboxVariants>) {\n  return (\n    <CheckboxPrimitive.Root\n      data-slot=\"checkbox\"\n      className={cn(checkboxVariants({ shape, className }))}\n      {...props}\n    >\n      <CheckboxPrimitive.Indicator\n        data-slot=\"checkbox-indicator\"\n        className=\"flex text-current\"\n      >\n        <Check aria-hidden className=\"size-3.5 stroke-[3]\" />\n      </CheckboxPrimitive.Indicator>\n    </CheckboxPrimitive.Root>\n  );\n}\n\nexport { Checkbox, checkboxVariants };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

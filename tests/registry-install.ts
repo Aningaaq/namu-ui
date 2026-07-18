@@ -139,7 +139,7 @@ sh("npm install --silent", fixture);
 
 // 4. Install through the CLI
 const addOut = sh(
-  "npx shadcn@4.13.1 add @namu/namu-base @namu/button @namu/badge @namu/card @namu/list-row @namu/market-delta @namu/motion @namu/format-krw --yes --overwrite",
+  "npx shadcn@4.13.1 add @namu/namu-base @namu/button @namu/badge @namu/card @namu/list-row @namu/market-delta @namu/motion @namu/format-krw @namu/text-field @namu/select @namu/dialog @namu/bottom-sheet @namu/toast @namu/tabs @namu/amount @namu/page-header --yes --overwrite",
   fixture,
 );
 console.log(addOut.split("\n").slice(-6).join("\n"));
@@ -154,11 +154,27 @@ for (const f of [
   "src/components/ui/card.tsx",
   "src/components/ui/list-row.tsx",
   "src/components/ui/market-delta.tsx",
+  "src/components/ui/text-field.tsx",
+  "src/components/ui/select.tsx",
+  "src/components/ui/dialog.tsx",
+  "src/components/ui/bottom-sheet.tsx",
+  "src/components/ui/toast.tsx",
+  "src/components/ui/tabs.tsx",
+  "src/components/ui/amount.tsx",
+  "src/components/ui/page-header.tsx",
   "src/lib/motion.ts",
   "src/lib/format-krw.ts",
 ]) {
   check(`file ${f}`, read(f) !== null);
 }
+
+// amount ships format-krw; page-header ships button (multi-file items)
+const amount = read("src/components/ui/amount.tsx") ?? "";
+check(
+  "amount imports rewritten format-krw",
+  amount.includes('from "@/lib/format-krw"'),
+  `imports: ${amount.match(/from "[^"]+"/g)?.join(", ")}`,
+);
 
 const pretendard =
   read("styles/pretendard.css") ?? read("src/styles/pretendard.css");

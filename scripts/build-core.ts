@@ -94,4 +94,8 @@ ${typeHelpers}
 
 mkdirSync(join(root, "core"), { recursive: true });
 writeFileSync(join(root, "core/namu-core.css"), css);
-console.log("wrote core/namu-core.css");
+// Served copy: /core/namu-core.css powers the vanilla demo (public/core-demo.html)
+// and gives non-React consumers a hotlinkable URL.
+mkdirSync(join(root, "public/core"), { recursive: true });
+writeFileSync(join(root, "public/core/namu-core.css"), css);
+console.log("wrote core/namu-core.css (+ public/core copy)");

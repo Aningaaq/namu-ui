@@ -729,6 +729,194 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "text-field",
+      "type": "registry:ui",
+      "title": "TextField",
+      "description": "Filled text input (borderless): Input (bare, bg-input-filled, rounded 14px, soft blue focus ring, aria-invalid destructive states) and TextField (labeled composite with label/helper/error/required and full a11y wiring).",
+      "files": [
+        {
+          "path": "registry/namu/ui/text-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Dropdown select on Base UI: filled-input trigger (h-12, no border, chevron), borderless popover list with press-highlight items and check indicator, no dividers. Pass `items` (Record<value,label>) so the trigger renders labels.",
+      "files": [
+        {
+          "path": "registry/namu/ui/select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "Checkbox: hairline inset-shadow box that fills primary with a white check; shape square (default) or circle (Korean agreement-list look); 44px touch target, 200ms morph.",
+      "files": [
+        {
+          "path": "registry/namu/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "RadioGroup",
+      "description": "RadioGroup + RadioGroupItem: hairline circle whose ring collapses inward to a 6px primary band around a white center dot; 44px touch target.",
+      "files": [
+        {
+          "path": "registry/namu/ui/radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "Switch: 48×28 track, secondary-strong → primary, white thumb sliding via transform only (one motion per target); 44px hit area via padding.",
+      "files": [
+        {
+          "path": "registry/namu/ui/switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Tabs with two list variants: underline (hairline base, 2px currentColor active bar) for page sections, segmented (grey track, floating active pill) for period/scope filters.",
+      "files": [
+        {
+          "path": "registry/namu/ui/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "Tooltip on an inverse (near-black) bubble, 6px radius, t7 text, 150ms fade-slide. Trigger is an unstyled passthrough — style via render={<Button/>}.",
+      "files": [
+        {
+          "path": "registry/namu/ui/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "Popover: borderless floating card (popover surface, 20px radius, floating shadow that disappears in dark), title/description slots, 200ms scale-fade.",
+      "files": [
+        {
+          "path": "registry/namu/ui/popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "Centered confirm dialog: 24px-radius popover surface, no border/shadow, scrim overlay, Toss double-CTA footer grid (lone child spans full), no corner X — close via footer buttons.",
+      "files": [
+        {
+          "path": "registry/namu/ui/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bottom-sheet",
+      "type": "registry:ui",
+      "title": "BottomSheet",
+      "description": "Bottom sheet on the dialog primitive: rounded-top 20px, safe-area padding, grabber pill, 34px CTA gap footer, 300ms slide-up. The Toss mobile decision surface.",
+      "files": [
+        {
+          "path": "registry/namu/ui/bottom-sheet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "Transient glass toast (measured Toss glass: rgba(25,31,40,.54) + 10px blur), bottom-centered, swipe-to-dismiss, useToastManager hook fires from anywhere under ToastProvider.",
+      "files": [
+        {
+          "path": "registry/namu/ui/toast.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "amount",
+      "type": "registry:ui",
+      "title": "Amount",
+      "description": "Hero KRW display: sizes t5–t1, symbol/suffix/bare styles, compact 만/억 grouping, optional live tabular numerals. Ships with the format-krw lib.",
+      "files": [
+        {
+          "path": "registry/namu/ui/amount.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/namu/lib/format-krw.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "Pulsing loading placeholder on the secondary surface; match the replaced slot's radius via className.",
+      "files": [
+        {
+          "path": "registry/namu/ui/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "Separator: hairline (1px border color) or band (8px wash strip — the full-bleed section divider). Use sparingly; whitespace separates first.",
+      "files": [
+        {
+          "path": "registry/namu/ui/separator.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "page-header",
+      "type": "registry:ui",
+      "title": "PageHeader",
+      "description": "PageHeader ('Top' pattern): sticky 60px blurred bar with back chevron + trailing action, or in-flow large title with description. Ships with the button dependency inlined.",
+      "files": [
+        {
+          "path": "registry/namu/ui/page-header.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/namu/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

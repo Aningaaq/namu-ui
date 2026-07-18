@@ -197,6 +197,78 @@ const registry = {
       "market-delta",
       "KR market-direction chip: up=red, down=blue (independent tokens, never success/destructive), mandatory ▲/▼/± glyph so color is never the only channel, tabular numerals.",
     ),
+    ui(
+      "text-field",
+      "Filled text input (borderless): Input (bare, bg-input-filled, rounded 14px, soft blue focus ring, aria-invalid destructive states) and TextField (labeled composite with label/helper/error/required and full a11y wiring).",
+    ),
+    ui(
+      "select",
+      "Dropdown select on Base UI: filled-input trigger (h-12, no border, chevron), borderless popover list with press-highlight items and check indicator, no dividers. Pass `items` (Record<value,label>) so the trigger renders labels.",
+    ),
+    ui(
+      "checkbox",
+      "Checkbox: hairline inset-shadow box that fills primary with a white check; shape square (default) or circle (Korean agreement-list look); 44px touch target, 200ms morph.",
+    ),
+    ui(
+      "radio-group",
+      "RadioGroup + RadioGroupItem: hairline circle whose ring collapses inward to a 6px primary band around a white center dot; 44px touch target.",
+    ),
+    ui(
+      "switch",
+      "Switch: 48×28 track, secondary-strong → primary, white thumb sliding via transform only (one motion per target); 44px hit area via padding.",
+    ),
+    ui(
+      "tabs",
+      "Tabs with two list variants: underline (hairline base, 2px currentColor active bar) for page sections, segmented (grey track, floating active pill) for period/scope filters.",
+    ),
+    ui(
+      "tooltip",
+      "Tooltip on an inverse (near-black) bubble, 6px radius, t7 text, 150ms fade-slide. Trigger is an unstyled passthrough — style via render={<Button/>}.",
+    ),
+    ui(
+      "popover",
+      "Popover: borderless floating card (popover surface, 20px radius, floating shadow that disappears in dark), title/description slots, 200ms scale-fade.",
+    ),
+    ui(
+      "dialog",
+      "Centered confirm dialog: 24px-radius popover surface, no border/shadow, scrim overlay, Toss double-CTA footer grid (lone child spans full), no corner X — close via footer buttons.",
+    ),
+    ui(
+      "bottom-sheet",
+      "Bottom sheet on the dialog primitive: rounded-top 20px, safe-area padding, grabber pill, 34px CTA gap footer, 300ms slide-up. The Toss mobile decision surface.",
+    ),
+    ui(
+      "toast",
+      "Transient glass toast (measured Toss glass: rgba(25,31,40,.54) + 10px blur), bottom-centered, swipe-to-dismiss, useToastManager hook fires from anywhere under ToastProvider.",
+    ),
+    ui(
+      "amount",
+      "Hero KRW display: sizes t5–t1, symbol/suffix/bare styles, compact 만/억 grouping, optional live tabular numerals. Ships with the format-krw lib.",
+      {
+        files: [
+          { path: "registry/namu/ui/amount.tsx", type: "registry:ui" },
+          { path: "registry/namu/lib/format-krw.ts", type: "registry:lib" },
+        ],
+      },
+    ),
+    ui(
+      "skeleton",
+      "Pulsing loading placeholder on the secondary surface; match the replaced slot's radius via className.",
+    ),
+    ui(
+      "separator",
+      "Separator: hairline (1px border color) or band (8px wash strip — the full-bleed section divider). Use sparingly; whitespace separates first.",
+    ),
+    ui(
+      "page-header",
+      "PageHeader ('Top' pattern): sticky 60px blurred bar with back chevron + trailing action, or in-flow large title with description. Ships with the button dependency inlined.",
+      {
+        files: [
+          { path: "registry/namu/ui/page-header.tsx", type: "registry:ui" },
+          { path: "registry/namu/ui/button.tsx", type: "registry:ui" },
+        ],
+      },
+    ),
   ],
 };
 

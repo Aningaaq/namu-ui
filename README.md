@@ -54,7 +54,8 @@ helper classes, with automatic OS dark mode. Link it from any HTML page.
 | `base-styles` | Korean typography element defaults (keep-all, 1.5 line-height, focus floor) |
 | `font-pretendard` | Pretendard Variable v1.3.9 loading (CDN dynamic subset, self-host notes inside) |
 | `core` | Framework-agnostic single stylesheet |
-| `button` `badge` `card` `list-row` `market-delta` | Components (more coming) |
+| 20 components | `button` `text-field` `select` `checkbox` `radio-group` `switch` `tabs` `badge` `card` `list-row` `market-delta` `amount` `separator` `skeleton` `tooltip` `popover` `dialog` `bottom-sheet` `toast` `page-header` |
+| `design-rules` | Machine-readable spec (`namu-design.md`) so coding agents follow the system |
 | `motion` | Easing/duration/spring presets |
 | `format-krw` | ₩12,345,678 and 1,234만원 formatting |
 

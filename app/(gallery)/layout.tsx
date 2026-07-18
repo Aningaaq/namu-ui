@@ -9,7 +9,7 @@ export default function GalleryLayout({
   return (
     <div className="flex min-h-dvh flex-col bg-background-wash">
       <header className="sticky top-0 z-40 flex h-[60px] items-center gap-4 bg-background-wash/80 px-6 backdrop-blur-md">
-        <Link href="/" className="text-t5 font-bold">
+        <Link href="/" className="shrink-0 text-t5 font-bold whitespace-nowrap">
           namu<span className="text-primary">-ui</span>
         </Link>
         <nav className="flex min-w-0 grow items-center gap-1 overflow-x-auto">

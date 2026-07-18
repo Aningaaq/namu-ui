@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "skeleton",
+  "title": "Skeleton",
+  "description": "Pulsing loading placeholder on the secondary surface; match the replaced slot's radius via className.",
+  "files": [
+    {
+      "path": "registry/namu/ui/skeleton.tsx",
+      "content": "import { cn } from \"@/registry/namu/lib/utils\";\n\n/**\n * Skeleton — pulsing placeholder block. Default radius is 12px; match the\n * slot being replaced via className (rounded-full for avatars, rounded-lg\n * for cards, rounded-xs for caption lines).\n */\nfunction Skeleton({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"skeleton\"\n      className={cn(\"animate-pulse rounded-md bg-secondary\", className)}\n      {...props}\n    />\n  );\n}\n\nexport { Skeleton };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

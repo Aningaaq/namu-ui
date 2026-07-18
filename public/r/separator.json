@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "separator",
+  "title": "Separator",
+  "description": "Separator: hairline (1px border color) or band (8px wash strip — the full-bleed section divider). Use sparingly; whitespace separates first.",
+  "files": [
+    {
+      "path": "registry/namu/ui/separator.tsx",
+      "content": "\"use client\";\n\nimport { Separator as SeparatorPrimitive } from \"@base-ui/react/separator\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\n\nimport { cn } from \"@/registry/namu/lib/utils\";\n\n/**\n * Separator — two registers of the borderless idiom:\n * `hairline` = the 1px --border line inside one surface;\n * `band` = the 8px --background-wash strip between page sections\n * (horizontal-only by nature, meant to run full-bleed).\n */\nconst separatorVariants = cva(\"shrink-0\", {\n  variants: {\n    variant: {\n      hairline:\n        \"bg-border data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:w-px data-[orientation=vertical]:self-stretch\",\n      band: \"h-2 w-full bg-background-wash\",\n    },\n  },\n  defaultVariants: {\n    variant: \"hairline\",\n  },\n});\n\nfunction Separator({\n  className,\n  orientation = \"horizontal\",\n  variant = \"hairline\",\n  ...props\n}: SeparatorPrimitive.Props & VariantProps<typeof separatorVariants>) {\n  return (\n    <SeparatorPrimitive\n      data-slot=\"separator\"\n      orientation={orientation}\n      className={cn(separatorVariants({ variant, className }))}\n      {...props}\n    />\n  );\n}\n\nexport { Separator, separatorVariants };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

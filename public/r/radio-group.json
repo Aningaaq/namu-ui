@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "radio-group",
+  "title": "RadioGroup",
+  "description": "RadioGroup + RadioGroupItem: hairline circle whose ring collapses inward to a 6px primary band around a white center dot; 44px touch target.",
+  "files": [
+    {
+      "path": "registry/namu/ui/radio-group.tsx",
+      "content": "\"use client\";\n\nimport { Radio as RadioPrimitive } from \"@base-ui/react/radio\";\nimport { RadioGroup as RadioGroupPrimitive } from \"@base-ui/react/radio-group\";\n\nimport { cn } from \"@/registry/namu/lib/utils\";\n\nfunction RadioGroup({ className, ...props }: RadioGroupPrimitive.Props) {\n  return (\n    <RadioGroupPrimitive\n      data-slot=\"radio-group\"\n      className={cn(\"grid gap-3\", className)}\n      {...props}\n    />\n  );\n}\n\n/**\n * Checked is a pure box-shadow morph: the 2px hairline ring thickens to a\n * 6px primary ring, collapsing inward until the center reads as the dot —\n * one animated property, no transform. The indicator only pins the center\n * crisp white so the dot doesn't inherit whatever surface sits behind.\n * The ::after pad extends the 20px control to a 44px touch target.\n */\nfunction RadioGroupItem({ className, ...props }: RadioPrimitive.Root.Props) {\n  return (\n    <RadioPrimitive.Root\n      data-slot=\"radio-group-item\"\n      className={cn(\n        \"peer relative flex aspect-square size-5 shrink-0 items-center justify-center rounded-full bg-transparent shadow-[inset_0_0_0_2px_var(--border)] outline-none transition-[box-shadow] duration-200 ease-out-tds after:absolute after:-inset-3 focus-visible:ring-3 focus-visible:ring-ring/30 disabled:cursor-not-allowed disabled:opacity-40 data-checked:shadow-[inset_0_0_0_6px_var(--primary)]\",\n        className,\n      )}\n      {...props}\n    >\n      <RadioPrimitive.Indicator\n        data-slot=\"radio-group-indicator\"\n        className=\"size-2 rounded-full bg-primary-foreground\"\n      />\n    </RadioPrimitive.Root>\n  );\n}\n\nexport { RadioGroup, RadioGroupItem };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

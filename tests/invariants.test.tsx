@@ -12,6 +12,10 @@ import {
   easing as tokenEasing,
   duration as tokenDuration,
   springs as tokenSprings,
+  brands,
+  brandBlocks,
+  readingScale,
+  readingTypography,
   runtimeVars,
 } from "@/registry/namu/tokens";
 import { easing, duration, springs } from "@/registry/namu/lib/motion";
@@ -36,12 +40,19 @@ const registryFiles = (() => {
 describe("generated artifacts are in sync with tokens.ts", () => {
   const GENERATED = [
     "registry/namu/styles/tokens.css",
+    "registry/namu/styles/brands.css",
+    "registry/namu/styles/prose.css",
     "core/namu-core.css",
+    "core/namu-core-selfhost.css",
+    "public/core/namu-core.css",
+    "public/core/namu-core-selfhost.css",
     "registry.json",
   ];
   it("regenerating changes nothing (commit `npm run gen` output)", () => {
     const before = GENERATED.map(read);
+    // Same order as `npm run gen` — prose BEFORE core (core inlines it).
     execSync("npx tsx scripts/build-tokens.ts", { cwd: root, stdio: "pipe" });
+    execSync("npx tsx scripts/build-prose.ts", { cwd: root, stdio: "pipe" });
     execSync("npx tsx scripts/build-core.ts", { cwd: root, stdio: "pipe" });
     execSync("npx tsx scripts/build-registry.ts", { cwd: root, stdio: "pipe" });
     const after = GENERATED.map(read);
@@ -67,6 +78,81 @@ describe("generated artifacts are in sync with tokens.ts", () => {
         expect(() => read(f.path), `${item.name}: missing ${f.path}`).not.toThrow();
       }
     }
+  });
+});
+
+describe("brand axis", () => {
+  it("every brand emits light + dark blocks over the identical slot set", () => {
+    const blocks = brandBlocks();
+    for (const name of Object.keys(brands)) {
+      const light = blocks[`[data-brand="${name}"]`];
+      const dark =
+        blocks[`.dark [data-brand="${name}"], [data-brand="${name}"].dark`];
+      expect(light, `${name}: light block missing`).toBeDefined();
+      expect(dark, `${name}: dark compound missing`).toBeDefined();
+      expect(Object.keys(dark).sort(), `${name}: slot parity`).toEqual(
+        Object.keys(light).sort(),
+      );
+      for (const [k, v] of Object.entries(dark)) {
+        expect(v, `${name} dark ${k} unresolved`).toBeTruthy();
+      }
+    }
+  });
+
+  it("brands never touch the market axis or shadows", () => {
+    for (const [name, delta] of Object.entries(brands)) {
+      for (const k of [
+        ...Object.keys(delta.light),
+        ...Object.keys(delta.dark ?? {}),
+      ]) {
+        expect(k.startsWith("--market"), `${name} touches ${k}`).toBe(false);
+        expect(k.startsWith("--shadow"), `${name} touches ${k}`).toBe(false);
+      }
+    }
+  });
+
+  it("brands.css carries the dark compound selectors", () => {
+    const css = read("registry/namu/styles/brands.css");
+    for (const name of Object.keys(brands)) {
+      expect(css).toContain(`[data-brand="${name}"]`);
+      expect(css).toContain(`.dark [data-brand="${name}"]`);
+    }
+  });
+});
+
+describe("reading register", () => {
+  it("body/lead leading stays at or above the KR long-form floor", () => {
+    expect(readingScale.body.lineHeight).toBeGreaterThanOrEqual(1.7);
+    expect(readingScale.lead.lineHeight).toBeGreaterThanOrEqual(1.6);
+    expect(readingScale.quote.lineHeight).toBeGreaterThanOrEqual(1.6);
+  });
+
+  it("reader steps never drop body below 16px (KR a11y floor)", () => {
+    for (const px of Object.values(readingTypography.readerSteps)) {
+      expect(px).toBeGreaterThanOrEqual(16);
+    }
+  });
+
+  it("prose is cascade-layered so base loses and utilities win", () => {
+    // The layering IS the correctness mechanism (zero-specificity prose
+    // rules would otherwise lose to unlayered base element rules).
+    const globals = read("app/globals.css");
+    expect(globals).toMatch(/base\.css"\s+layer\(base\)/);
+    expect(globals).toMatch(/prose\.css"\s+layer\(components\)/);
+    for (const f of ["core/namu-core.css", "core/namu-core-selfhost.css"]) {
+      const core = read(f);
+      expect(core, f).toContain("@layer namu-base, namu-prose;");
+      expect(core, f).toMatch(/@layer namu-base \{/);
+      expect(core, f).toMatch(/@layer namu-prose \{/);
+    }
+    // Every prose element rule keeps the zero-specificity + escape shape.
+    const prose = read("registry/namu/styles/prose.css");
+    expect(prose).toContain(':not(:where([class~="not-prose"]');
+  });
+
+  it("prose scopes keep-all to the container, not globally", () => {
+    const prose = read("registry/namu/styles/prose.css");
+    expect(prose).toMatch(/\.prose \{[^}]*word-break: keep-all/s);
   });
 });
 

@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { BrandSwitcher } from "@/components/gallery/brand-switcher";
 import { componentNav } from "@/components/gallery/nav";
 import { ThemeToggle } from "@/components/gallery/theme-toggle";
 
@@ -23,6 +24,7 @@ export default function GalleryLayout({
             </Link>
           ))}
         </nav>
+        <BrandSwitcher />
         <ThemeToggle />
       </header>
       <main className="mx-auto flex w-full max-w-3xl grow flex-col gap-4 px-4 py-6 md:px-6">

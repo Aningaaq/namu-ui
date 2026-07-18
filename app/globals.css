@@ -2,7 +2,11 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "../registry/namu/styles/tokens.css";
-@import "../registry/namu/styles/base.css";
+@import "../registry/namu/styles/brands.css";
+/* Element defaults ride in Tailwind's base layer (they must lose to the
+ * prose register and to utilities); prose rides in components. */
+@import "../registry/namu/styles/base.css" layer(base);
+@import "../registry/namu/styles/prose.css" layer(components);
 @import "../registry/namu/styles/skin.css";
 @import "./fonts.css";
 

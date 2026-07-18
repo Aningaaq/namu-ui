@@ -1,0 +1,39 @@
+/*
+ * MaruBuri (마루 부리) — Naver's serif for the editorial voice
+ * (--font-serif, and --font-heading under the ink brand).
+ *
+ * License (verified 2026-07-18): Naver free license — commercial use
+ * permitted, modification/redistribution permitted, selling the font
+ * itself prohibited. Sources: fonts-archive/MaruBuri mirror + noonnu;
+ * primary page hangeul.naver.com/font (unreachable from the build
+ * environment at verification time — terms consistent across sources).
+ * Fallbacks in --font-serif (RIDIBatang, Noto Serif KR) are SIL OFL.
+ *
+ * These @font-face rules load from Naver's official static host. For
+ * egress-restricted or self-host deployments, download the woff2 files
+ * from hangeul.pstatic.net (redistribution is permitted) and swap the
+ * URLs for local paths.
+ */
+@font-face {
+  font-family: "MaruBuri";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "MaruBuri";
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url("https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-SemiBold.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "MaruBuri";
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Bold.woff2") format("woff2");
+}

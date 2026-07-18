@@ -139,7 +139,7 @@ sh("npm install --silent", fixture);
 
 // 4. Install through the CLI
 const addOut = sh(
-  "npx shadcn@4.13.1 add @namu/namu-base @namu/button @namu/badge @namu/card @namu/list-row @namu/market-delta @namu/motion @namu/format-krw @namu/text-field @namu/select @namu/dialog @namu/bottom-sheet @namu/toast @namu/tabs @namu/amount @namu/page-header --yes --overwrite",
+  "npx shadcn@4.13.1 add @namu/namu-base @namu/button @namu/badge @namu/card @namu/list-row @namu/market-delta @namu/motion @namu/format-krw @namu/text-field @namu/select @namu/dialog @namu/bottom-sheet @namu/toast @namu/tabs @namu/amount @namu/page-header @namu/article @namu/figure @namu/pull-quote @namu/reader-controls @namu/prose @namu/brand-ink @namu/font-maruburi @namu/design-rules --yes --overwrite",
   fixture,
 );
 console.log(addOut.split("\n").slice(-6).join("\n"));
@@ -214,6 +214,27 @@ check(
 // components.json config written by registry:base
 const cj = JSON.parse(read("components.json") ?? "{}");
 check("components.json style still base-nova", cj.style === "base-nova");
+
+// v0.3 reading + brand layer
+for (const f of [
+  "src/components/ui/article.tsx",
+  "src/components/ui/figure.tsx",
+  "src/components/ui/pull-quote.tsx",
+  "src/components/ui/reader-controls.tsx",
+]) {
+  check(`file ${f}`, read(f) !== null);
+}
+const proseCss = read("styles/namu-prose.css");
+check("prose.css landed at project root (~/ target)", proseCss !== null);
+check("prose measure present", !!proseCss?.includes("--measure-reading"));
+const maruburi = read("styles/maruburi.css");
+check("maruburi.css landed with license note", !!maruburi?.includes("License"));
+const designRules = read("namu-design.md");
+check("design-rules landed at project root", designRules !== null);
+check(
+  "brand-ink css injected with dark compound",
+  css.includes('[data-brand="ink"]') && css.includes('.dark [data-brand="ink"]'),
+);
 
 console.log(
   failures === 0

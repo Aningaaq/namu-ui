@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "reader-controls",
+  "title": "ReaderControls",
+  "description": "가⁻/가⁺ reader font-size stepper: writes data-reading-scale on <html> (16/18/20/22px prose body), persists to localStorage. Client component.",
+  "files": [
+    {
+      "path": "registry/namu/ui/reader-controls.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\n\nimport { cn } from \"@/registry/namu/lib/utils\";\nimport { Button } from \"@/registry/namu/ui/button\";\n\nconst STEPS = [-1, 0, 1, 2] as const;\nconst STORAGE_KEY = \"namu-reading-scale\";\n\n/**\n * ReaderControls — the 가⁻/가⁺ font-size stepper. Writes\n * data-reading-scale on <html> (a global reader preference, persisted to\n * localStorage) so every `.prose` container on the page follows.\n */\nfunction ReaderControls({ className, ...props }: React.ComponentProps<\"div\">) {\n  const [step, setStep] = React.useState<number>(0);\n\n  React.useEffect(() => {\n    const saved = Number(localStorage.getItem(STORAGE_KEY) ?? \"0\");\n    if (STEPS.includes(saved as (typeof STEPS)[number])) {\n      setStep(saved);\n      document.documentElement.setAttribute(\"data-reading-scale\", String(saved));\n    }\n  }, []);\n\n  const apply = (next: number) => {\n    setStep(next);\n    document.documentElement.setAttribute(\"data-reading-scale\", String(next));\n    localStorage.setItem(STORAGE_KEY, String(next));\n  };\n\n  return (\n    <div\n      data-slot=\"reader-controls\"\n      role=\"group\"\n      aria-label=\"글자 크기\"\n      className={cn(\"inline-flex items-center gap-1\", className)}\n      {...props}\n    >\n      <Button\n        variant=\"weak\"\n        tone=\"neutral\"\n        size=\"icon-sm\"\n        aria-label=\"글자 작게\"\n        disabled={step === STEPS[0]}\n        onClick={() => apply(step - 1)}\n      >\n        <span aria-hidden className=\"text-[12px] font-bold\">\n          가\n        </span>\n      </Button>\n      <span className=\"w-8 text-center text-t7 text-muted-foreground tabular-nums\">\n        {step === 0 ? \"기본\" : step > 0 ? `+${step}` : step}\n      </span>\n      <Button\n        variant=\"weak\"\n        tone=\"neutral\"\n        size=\"icon-sm\"\n        aria-label=\"글자 크게\"\n        disabled={step === STEPS[STEPS.length - 1]}\n        onClick={() => apply(step + 1)}\n      >\n        <span aria-hidden className=\"text-[15px] font-bold\">\n          가\n        </span>\n      </Button>\n    </div>\n  );\n}\n\nexport { ReaderControls };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

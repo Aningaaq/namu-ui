@@ -65,6 +65,10 @@
           "--color-input": "var(--input)",
           "--color-input-filled": "var(--input-filled)",
           "--color-ring": "var(--ring)",
+          "--color-link": "var(--link)",
+          "--color-prose-body": "var(--prose-body)",
+          "--color-prose-muted": "var(--prose-muted)",
+          "--color-prose-rule": "var(--prose-rule)",
           "--color-chart-1": "var(--chart-1)",
           "--color-chart-2": "var(--chart-2)",
           "--color-chart-3": "var(--chart-3)",
@@ -88,7 +92,8 @@
           "--color-market-down-contrast": "var(--market-down-contrast)",
           "--color-market-flat": "var(--market-flat)",
           "--font-sans": "var(--font-sans)",
-          "--font-heading": "var(--font-sans)",
+          "--font-heading": "var(--font-heading)",
+          "--font-serif": "var(--font-serif)",
           "--font-mono": "ui-monospace, SFMono-Regular, \"SF Mono\", Menlo, Consolas, \"Liberation Mono\", monospace",
           "--text-t1": "1.875rem",
           "--text-t1--line-height": "2.5rem",
@@ -163,6 +168,10 @@
           "--input": "rgba(0, 27, 55, 0.1)",
           "--input-filled": "#f9fafb",
           "--ring": "#3182f6",
+          "--link": "#3182f6",
+          "--prose-body": "#333d4b",
+          "--prose-muted": "#8b95a1",
+          "--prose-rule": "#e5e8eb",
           "--chart-1": "#3182f6",
           "--chart-2": "#03b26c",
           "--chart-3": "#fe9800",
@@ -189,6 +198,8 @@
           "--shadow-float-m": "0 8px 16px 0 rgba(0, 27, 55, 0.1), 0 4px 8px 0 rgba(2, 32, 71, 0.05)",
           "--shadow-float-l": "0 24px 40px 0 rgba(0, 23, 51, 0.02), 0 16px 24px 0 rgba(0, 27, 55, 0.1), 0 0 8px 0 rgba(2, 32, 71, 0.05)",
           "--font-sans": "\"Pretendard Variable\", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, \"Helvetica Neue\", \"Segoe UI\", \"Apple SD Gothic Neo\", \"Noto Sans KR\", \"Malgun Gothic\", \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif",
+          "--font-heading": "var(--font-sans)",
+          "--font-serif": "\"MaruBuri\", \"RIDIBatang\", \"Noto Serif KR\", \"Nanum Myeongjo\", serif",
           "--lh-body": "1.5",
           "--lh-heading": "1.35",
           "--tracking-body": "-0.01em",
@@ -198,7 +209,26 @@
           "--duration-fast": "100ms",
           "--duration-normal": "200ms",
           "--duration-slow": "300ms",
-          "--duration-slower": "400ms"
+          "--duration-slower": "400ms",
+          "--measure-reading": "620px",
+          "--measure-wide": "720px",
+          "--reading-r1": "1.75rem",
+          "--reading-r1-lh": "1.35",
+          "--reading-r2": "1.4375rem",
+          "--reading-r2-lh": "1.4",
+          "--reading-r3": "1.25rem",
+          "--reading-r3-lh": "1.45",
+          "--reading-lead": "1.25rem",
+          "--reading-lead-lh": "1.7",
+          "--reading-body": "1.125rem",
+          "--reading-body-lh": "1.8",
+          "--reading-quote": "1.3125rem",
+          "--reading-quote-lh": "1.7",
+          "--reading-caption": "0.875rem",
+          "--reading-caption-lh": "1.6",
+          "--reading-footnote": "0.8125rem",
+          "--reading-footnote-lh": "1.6",
+          "--prose-gap": "1.5em"
         },
         "dark": {
           "--background": "#17171c",
@@ -240,6 +270,10 @@
           "--input": "rgba(222, 222, 255, 0.19)",
           "--input-filled": "#202027",
           "--ring": "#3485fa",
+          "--link": "#3485fa",
+          "--prose-body": "#e4e4e5",
+          "--prose-muted": "#7e7e87",
+          "--prose-rule": "#3c3c47",
           "--chart-1": "#3485fa",
           "--chart-2": "#16bb76",
           "--chart-3": "#f18600",
@@ -285,6 +319,7 @@
           "overflow-wrap": "anywhere"
         },
         "h1, h2, h3, h4, h5, h6": {
+          "font-family": "var(--font-heading)",
           "line-height": "var(--lh-heading)",
           "letter-spacing": "var(--tracking-heading)",
           "word-break": "keep-all",
@@ -363,6 +398,10 @@
           "--color-input": "var(--input)",
           "--color-input-filled": "var(--input-filled)",
           "--color-ring": "var(--ring)",
+          "--color-link": "var(--link)",
+          "--color-prose-body": "var(--prose-body)",
+          "--color-prose-muted": "var(--prose-muted)",
+          "--color-prose-rule": "var(--prose-rule)",
           "--color-chart-1": "var(--chart-1)",
           "--color-chart-2": "var(--chart-2)",
           "--color-chart-3": "var(--chart-3)",
@@ -386,7 +425,8 @@
           "--color-market-down-contrast": "var(--market-down-contrast)",
           "--color-market-flat": "var(--market-flat)",
           "--font-sans": "var(--font-sans)",
-          "--font-heading": "var(--font-sans)",
+          "--font-heading": "var(--font-heading)",
+          "--font-serif": "var(--font-serif)",
           "--font-mono": "ui-monospace, SFMono-Regular, \"SF Mono\", Menlo, Consolas, \"Liberation Mono\", monospace",
           "--text-t1": "1.875rem",
           "--text-t1--line-height": "2.5rem",
@@ -461,6 +501,10 @@
           "--input": "rgba(0, 27, 55, 0.1)",
           "--input-filled": "#f9fafb",
           "--ring": "#3182f6",
+          "--link": "#3182f6",
+          "--prose-body": "#333d4b",
+          "--prose-muted": "#8b95a1",
+          "--prose-rule": "#e5e8eb",
           "--chart-1": "#3182f6",
           "--chart-2": "#03b26c",
           "--chart-3": "#fe9800",
@@ -487,6 +531,8 @@
           "--shadow-float-m": "0 8px 16px 0 rgba(0, 27, 55, 0.1), 0 4px 8px 0 rgba(2, 32, 71, 0.05)",
           "--shadow-float-l": "0 24px 40px 0 rgba(0, 23, 51, 0.02), 0 16px 24px 0 rgba(0, 27, 55, 0.1), 0 0 8px 0 rgba(2, 32, 71, 0.05)",
           "--font-sans": "\"Pretendard Variable\", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, \"Helvetica Neue\", \"Segoe UI\", \"Apple SD Gothic Neo\", \"Noto Sans KR\", \"Malgun Gothic\", \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif",
+          "--font-heading": "var(--font-sans)",
+          "--font-serif": "\"MaruBuri\", \"RIDIBatang\", \"Noto Serif KR\", \"Nanum Myeongjo\", serif",
           "--lh-body": "1.5",
           "--lh-heading": "1.35",
           "--tracking-body": "-0.01em",
@@ -496,7 +542,26 @@
           "--duration-fast": "100ms",
           "--duration-normal": "200ms",
           "--duration-slow": "300ms",
-          "--duration-slower": "400ms"
+          "--duration-slower": "400ms",
+          "--measure-reading": "620px",
+          "--measure-wide": "720px",
+          "--reading-r1": "1.75rem",
+          "--reading-r1-lh": "1.35",
+          "--reading-r2": "1.4375rem",
+          "--reading-r2-lh": "1.4",
+          "--reading-r3": "1.25rem",
+          "--reading-r3-lh": "1.45",
+          "--reading-lead": "1.25rem",
+          "--reading-lead-lh": "1.7",
+          "--reading-body": "1.125rem",
+          "--reading-body-lh": "1.8",
+          "--reading-quote": "1.3125rem",
+          "--reading-quote-lh": "1.7",
+          "--reading-caption": "0.875rem",
+          "--reading-caption-lh": "1.6",
+          "--reading-footnote": "0.8125rem",
+          "--reading-footnote-lh": "1.6",
+          "--prose-gap": "1.5em"
         },
         "dark": {
           "--background": "#17171c",
@@ -538,6 +603,10 @@
           "--input": "rgba(222, 222, 255, 0.19)",
           "--input-filled": "#202027",
           "--ring": "#3485fa",
+          "--link": "#3485fa",
+          "--prose-body": "#e4e4e5",
+          "--prose-muted": "#7e7e87",
+          "--prose-rule": "#3c3c47",
           "--chart-1": "#3485fa",
           "--chart-2": "#16bb76",
           "--chart-3": "#f18600",
@@ -589,6 +658,7 @@
           "overflow-wrap": "anywhere"
         },
         "h1, h2, h3, h4, h5, h6": {
+          "font-family": "var(--font-heading)",
           "line-height": "var(--lh-heading)",
           "letter-spacing": "var(--tracking-heading)",
           "word-break": "keep-all",
@@ -661,14 +731,104 @@
       "name": "design-rules",
       "type": "registry:item",
       "title": "namu design rules",
-      "description": "The machine-readable design spec: token semantics, hard rules (market axis, no dark shadows, motion discipline, Korean typography), and the layout idiom. Drop into a project so coding agents follow the system.",
+      "description": "The machine-readable design spec: token semantics, hard rules (market axis, no dark shadows, motion discipline, Korean typography), the reading register, the brand axis, and the layout idiom. Drop into a project so coding agents follow the system.",
       "files": [
         {
           "path": "design.md",
           "type": "registry:file",
-          "target": "namu-design.md"
+          "target": "~/namu-design.md"
         }
       ]
+    },
+    {
+      "name": "prose",
+      "type": "registry:item",
+      "title": "namu reading register",
+      "description": "Korean long-form prose CSS (.prose): 620px Hangul measure, 18px/1.8 body, keep-all, paragraph-spaced rhythm, reader-size steps via data-reading-scale, serif/loose/wide/book variants, not-prose escape. Field-measured KR editorial values. Import it into your CSS entry with layer(components) so utilities keep winning: @import \"../styles/namu-prose.css\" layer(components);",
+      "files": [
+        {
+          "path": "registry/namu/styles/prose.css",
+          "type": "registry:file",
+          "target": "~/styles/namu-prose.css"
+        }
+      ],
+      "docs": "Import with a layer so utilities win: @import \"../styles/namu-prose.css\" layer(components); Requires the namu tokens (namu-base or tokens item)."
+    },
+    {
+      "name": "brand-ink",
+      "type": "registry:item",
+      "title": "namu brand: ink",
+      "description": "Brand identity delta, injected as [data-brand=\"ink\"] CSS (apply on <html> or any subtree; dark-mode compounds included with full slot parity). Editorial voice: warm paper, MaruBuri display, ink links. Functional blue survives on controls. Non-negotiables (market axis, dark-elevation, Pretendard UI text) are untouched.",
+      "css": {
+        "[data-brand=\"ink\"]": {
+          "--background": "#fdfcfa",
+          "--background-wash": "#f7f5f1",
+          "--card": "#fffefb",
+          "--popover": "#fffefb",
+          "--link": "#191f28",
+          "--font-heading": "\"MaruBuri\", \"RIDIBatang\", \"Noto Serif KR\", \"Nanum Myeongjo\", serif"
+        },
+        ".dark [data-brand=\"ink\"], [data-brand=\"ink\"].dark": {
+          "--background": "#17171c",
+          "--background-wash": "#101013",
+          "--card": "#202027",
+          "--popover": "#2c2c35",
+          "--link": "#ffffff",
+          "--font-heading": "\"MaruBuri\", \"RIDIBatang\", \"Noto Serif KR\", \"Nanum Myeongjo\", serif"
+        }
+      }
+    },
+    {
+      "name": "brand-moran",
+      "type": "registry:item",
+      "title": "namu brand: moran",
+      "description": "Brand identity delta, injected as [data-brand=\"moran\"] CSS (apply on <html> or any subtree; dark-mode compounds included with full slot parity). Product voice: violet accent, tightened display tracking. No new font. Non-negotiables (market axis, dark-elevation, Pretendard UI text) are untouched.",
+      "css": {
+        "[data-brand=\"moran\"]": {
+          "--primary": "#a234c7",
+          "--primary-weak": "#f8eefc",
+          "--primary-weak-foreground": "#a234c7",
+          "--primary-strong": "#8f2cb3",
+          "--primary-disabled": "#e5c3f2",
+          "--ring": "#a234c7",
+          "--accent": "#f8eefc",
+          "--accent-foreground": "#7c26a0",
+          "--chart-4": "#18a5a5",
+          "--sidebar-primary": "#a234c7",
+          "--sidebar-ring": "#a234c7",
+          "--link": "#a234c7",
+          "--tracking-heading": "-0.02em"
+        },
+        ".dark [data-brand=\"moran\"], [data-brand=\"moran\"].dark": {
+          "--primary": "#ae3dd1",
+          "--primary-weak": "rgba(174, 61, 209, 0.16)",
+          "--primary-weak-foreground": "#c983e0",
+          "--primary-strong": "#c155e5",
+          "--primary-disabled": "rgba(162, 52, 199, 0.25)",
+          "--ring": "#ae3dd1",
+          "--accent": "rgba(174, 61, 209, 0.16)",
+          "--accent-foreground": "#c983e0",
+          "--chart-4": "#2eaab2",
+          "--sidebar-primary": "#ae3dd1",
+          "--sidebar-ring": "#ae3dd1",
+          "--link": "#ae3dd1",
+          "--tracking-heading": "-0.02em"
+        }
+      }
+    },
+    {
+      "name": "font-maruburi",
+      "type": "registry:item",
+      "title": "MaruBuri serif font",
+      "description": "MaruBuri (마루 부리) @font-face set for the editorial serif voice (--font-serif, ink brand display). Naver free license: commercial use OK, redistribution OK, standalone resale prohibited (verified 2026-07-18, sources in-file). Loads from Naver's official host; self-host instructions inside.",
+      "files": [
+        {
+          "path": "registry/namu/styles/fonts-maruburi.css",
+          "type": "registry:file",
+          "target": "~/styles/maruburi.css"
+        }
+      ],
+      "docs": "Import at the top of your CSS entry alongside pretendard.css."
     },
     {
       "name": "button",
@@ -914,6 +1074,55 @@
         },
         {
           "path": "registry/namu/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "article",
+      "type": "registry:ui",
+      "title": "Article",
+      "description": "Article reading shell + bare Prose wrapper: measured Korean reading register (620px measure, 18px/1.8), editorial header (title/lead/byline/date), serif/wide/loose options, data-reading-scale plumbing. Requires the prose item's CSS.",
+      "files": [
+        {
+          "path": "registry/namu/ui/article.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": []
+    },
+    {
+      "name": "figure",
+      "type": "registry:ui",
+      "title": "Figure",
+      "description": "Editorial figure: media + centered muted caption, optional outset (breathe past the measure) or full-bleed. Works inside .prose or standalone.",
+      "files": [
+        {
+          "path": "registry/namu/ui/figure.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pull-quote",
+      "type": "registry:ui",
+      "title": "PullQuote",
+      "description": "Korean pull quote in the three editorial registers: display (centered, brand display face), rule (strong left rule), boxed (quiet panel). No italics — Hangul emphasizes by structure, not slant.",
+      "files": [
+        {
+          "path": "registry/namu/ui/pull-quote.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "reader-controls",
+      "type": "registry:ui",
+      "title": "ReaderControls",
+      "description": "가⁻/가⁺ reader font-size stepper: writes data-reading-scale on <html> (16/18/20/22px prose body), persists to localStorage. Client component.",
+      "files": [
+        {
+          "path": "registry/namu/ui/reader-controls.tsx",
           "type": "registry:ui"
         }
       ]

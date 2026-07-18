@@ -33,6 +33,7 @@ h3,
 h4,
 h5,
 h6 {
+  font-family: var(--font-heading);
   line-height: var(--lh-heading);
   letter-spacing: var(--tracking-heading);
   word-break: keep-all;

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pull-quote",
+  "title": "PullQuote",
+  "description": "Korean pull quote in the three editorial registers: display (centered, brand display face), rule (strong left rule), boxed (quiet panel). No italics — Hangul emphasizes by structure, not slant.",
+  "files": [
+    {
+      "path": "registry/namu/ui/pull-quote.tsx",
+      "content": "import { cva, type VariantProps } from \"class-variance-authority\";\n\nimport { cn } from \"@/registry/namu/lib/utils\";\n\n/**\n * PullQuote — the three measured Korean editorial registers:\n *  - display: centered, display face (brand-aware via --font-heading)\n *  - rule:    strong left rule, in-flow\n *  - boxed:   quiet muted panel\n * No italics — Hangul has no italic tradition; emphasis comes from\n * size, face, and structure.\n */\nconst pullQuoteVariants = cva(\"my-10\", {\n  variants: {\n    variant: {\n      display:\n        \"text-center font-heading text-[length:var(--reading-quote)] leading-[var(--reading-quote-lh)] font-semibold text-foreground\",\n      rule: \"border-l-[3px] border-foreground py-1 pl-5 text-[length:var(--reading-lead)] leading-[var(--reading-lead-lh)] font-medium text-secondary-foreground\",\n      boxed:\n        \"rounded-lg bg-muted p-6 text-[length:var(--reading-lead)] leading-[var(--reading-lead-lh)] font-medium text-secondary-foreground\",\n    },\n  },\n  defaultVariants: { variant: \"display\" },\n});\n\nexport interface PullQuoteProps\n  extends Omit<React.ComponentProps<\"blockquote\">, \"cite\">,\n    VariantProps<typeof pullQuoteVariants> {\n  /** Attribution line below the quote. */\n  cite?: React.ReactNode;\n}\n\nfunction PullQuote({\n  className,\n  variant = \"display\",\n  cite,\n  children,\n  ...props\n}: PullQuoteProps) {\n  return (\n    <blockquote\n      data-slot=\"pull-quote\"\n      className={cn(\n        \"not-prose border-0\",\n        pullQuoteVariants({ variant }),\n        className,\n      )}\n      {...props}\n    >\n      {variant === \"display\" && (\n        <span\n          aria-hidden\n          className=\"mb-2 block text-[1.6em] leading-none text-prose-muted\"\n        >\n          “\n        </span>\n      )}\n      {children}\n      {cite && (\n        <footer className=\"mt-3 text-[length:var(--reading-caption)] leading-[var(--reading-caption-lh)] font-normal text-prose-muted\">\n          {cite}\n        </footer>\n      )}\n    </blockquote>\n  );\n}\n\nexport { PullQuote, pullQuoteVariants };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -36,6 +36,26 @@ Every item is yes/no; "mostly" is a no.
 - [ ] market-up/down used for movement; success/destructive never are.
 - [ ] KRW amounts: full digits where money moves, 만/억 where glanced.
 
+## Reading surfaces
+
+- [ ] Prose body ≥16px, leading ≥1.7; measure respects
+      `--measure-reading` (620px) — no `ch`-based widths on Korean text.
+- [ ] keep-all wraps at eojeol boundaries inside `.prose`; long
+      URLs/English don't overflow the measure.
+- [ ] Serif appears only via `.prose-serif` or a brand's display face —
+      never on UI controls.
+- [ ] No italics anywhere in Korean copy; emphasis via PullQuote
+      registers, weight, or structure.
+- [ ] Reader scale steps (-1..2) all render without layout breakage.
+
+## Brands
+
+- [ ] Verified in BOTH modes under the brand (`data-brand` + `.dark`
+      compound) — no light-value leaks into dark.
+- [ ] The brand delta touches only the documented slot list (parity test
+      green); market colors and shadows unchanged.
+- [ ] New fonts carry a verified license note in the font css file.
+
 ## Registry
 
 - [ ] `shadcn registry validate` passes; `npm run test:registry` passes

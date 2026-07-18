@@ -77,3 +77,46 @@ Calm, dense, fintech-grade.
 Page = `bg-background-wash`; content sections = `Card`s; lists =
 full-bleed `ListRow`s inside a Card (`bleed`); screen gutter 24px
 (`px-6`); bottom CTA = `Button size="xl" display="block"`.
+
+## Axes (mode × brand × reading)
+
+Capabilities are AXES on one token source, never parallel systems:
+- **Mode**: `.dark` on `<html>` (next-themes class strategy).
+- **Brand**: `data-brand="ink"|"moran"` on `<html>` or any subtree.
+  Brands re-point ONLY semantic slots + `--font-heading` +
+  `--tracking-heading` — never `market-*`, never shadows, never
+  Pretendard-as-UI-text. The unnamed default is the measured base.
+  - `ink` 잉크와 종이: warm paper, MaruBuri serif display, ink links —
+    the editorial voice.
+  - `moran` 모란: violet accent (#a234c7/#ae3dd1), tightened display
+    tracking — the product voice.
+- **Reading**: `.prose` container (+`-serif/-loose/-wide/-book`),
+  reader size via `data-reading-scale="-1|0|1|2"` (16/18/20/22px).
+
+## Reading rules (long-form Korean)
+
+1. Measure is **620px** (`--measure-reading`) ≈ 34 Hangul chars at 18px.
+   NEVER use Latin `ch` units for Korean measure — `ch` tracks digit
+   width. Wide/media-heavy pieces may use 720px (`--measure-wide`).
+2. Body **18px / 1.8 leading** (KRDS/KLREQ floor is 1.5–1.6; long-form
+   Korean wants 1.8–2.0). UI surfaces keep the 1.5 register — do not mix.
+3. Paragraphs separate by **space, not indent** (`.prose-book` opts into
+   the print convention).
+4. No italics — Hangul emphasizes by weight, size, and structure
+   (PullQuote registers: display/rule/boxed).
+5. `keep-all` stays scoped to the prose container; long URLs survive via
+   `overflow-wrap: anywhere`.
+6. Links underline with `text-underline-offset: 2px` (clears Hangul
+   받침). Footnote `sup` links are bare by design.
+7. Serif (`--font-serif`, MaruBuri-led) is opt-in via `.prose-serif` or
+   the ink brand's display face — UI text is always Pretendard.
+8. Components: `Article` (shell) / `Prose` (bare) / `Figure` /
+   `PullQuote` / `ReaderControls`.
+
+## Brand rules
+
+Brands are deltas in `tokens.ts` emitted as fully-resolved
+`[data-brand]` blocks with per-brand light/dark slot parity (CI-tested).
+Adding a brand = one `BrandDelta` entry + `npm run gen`. A brand may
+NEVER re-point: `market-*`, `shadow-*`, the KR typography defaults, or
+the touch-target floors.

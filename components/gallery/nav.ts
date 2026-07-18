@@ -6,6 +6,7 @@ export interface NavItem {
 
 /** Gallery navigation — one entry per shipped component. */
 export const componentNav: NavItem[] = [
+  { slug: "article", title: "Article", titleKo: "아티클" },
   { slug: "button", title: "Button", titleKo: "버튼" },
   { slug: "text-field", title: "TextField", titleKo: "텍스트 필드" },
   { slug: "select", title: "Select", titleKo: "셀렉트" },

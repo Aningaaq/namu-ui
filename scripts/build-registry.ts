@@ -14,7 +14,12 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { runtimeVars, themeRegistrations } from "../registry/namu/tokens";
+import {
+  brandBlocks,
+  brands,
+  runtimeVars,
+  themeRegistrations,
+} from "../registry/namu/tokens";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (p: string) => readFileSync(join(root, p), "utf8");
@@ -172,10 +177,54 @@ const registry = {
       type: "registry:item",
       title: "namu design rules",
       description:
-        "The machine-readable design spec: token semantics, hard rules (market axis, no dark shadows, motion discipline, Korean typography), and the layout idiom. Drop into a project so coding agents follow the system.",
+        "The machine-readable design spec: token semantics, hard rules (market axis, no dark shadows, motion discipline, Korean typography), the reading register, the brand axis, and the layout idiom. Drop into a project so coding agents follow the system.",
       files: [
-        { path: "design.md", type: "registry:file", target: "namu-design.md" },
+        { path: "design.md", type: "registry:file", target: "~/namu-design.md" },
       ],
+    },
+    {
+      name: "prose",
+      type: "registry:item",
+      title: "namu reading register",
+      description:
+        "Korean long-form prose CSS (.prose): 620px Hangul measure, 18px/1.8 body, keep-all, paragraph-spaced rhythm, reader-size steps via data-reading-scale, serif/loose/wide/book variants, not-prose escape. Field-measured KR editorial values. Import it into your CSS entry with layer(components) so utilities keep winning: @import \"../styles/namu-prose.css\" layer(components);",
+      files: [
+        {
+          path: "registry/namu/styles/prose.css",
+          type: "registry:file",
+          target: "~/styles/namu-prose.css",
+        },
+      ],
+      docs: 'Import with a layer so utilities win: @import "../styles/namu-prose.css" layer(components); Requires the namu tokens (namu-base or tokens item).',
+    },
+    ...Object.entries(brands).map(([name, delta]) => {
+      const all = brandBlocks();
+      const css: Record<string, Record<string, string>> = {};
+      for (const [sel, vars] of Object.entries(all)) {
+        if (sel.includes(`"${name}"`)) css[sel] = vars;
+      }
+      return {
+        name: `brand-${name}`,
+        type: "registry:item",
+        title: `namu brand: ${name}`,
+        description: `Brand identity delta, injected as [data-brand="${name}"] CSS (apply on <html> or any subtree; dark-mode compounds included with full slot parity). ${delta.note} Non-negotiables (market axis, dark-elevation, Pretendard UI text) are untouched.`,
+        css,
+      };
+    }),
+    {
+      name: "font-maruburi",
+      type: "registry:item",
+      title: "MaruBuri serif font",
+      description:
+        "MaruBuri (마루 부리) @font-face set for the editorial serif voice (--font-serif, ink brand display). Naver free license: commercial use OK, redistribution OK, standalone resale prohibited (verified 2026-07-18, sources in-file). Loads from Naver's official host; self-host instructions inside.",
+      files: [
+        {
+          path: "registry/namu/styles/fonts-maruburi.css",
+          type: "registry:file",
+          target: "~/styles/maruburi.css",
+        },
+      ],
+      docs: "Import at the top of your CSS entry alongside pretendard.css.",
     },
     ui(
       "button",
@@ -268,6 +317,23 @@ const registry = {
           { path: "registry/namu/ui/button.tsx", type: "registry:ui" },
         ],
       },
+    ),
+    ui(
+      "article",
+      "Article reading shell + bare Prose wrapper: measured Korean reading register (620px measure, 18px/1.8), editorial header (title/lead/byline/date), serif/wide/loose options, data-reading-scale plumbing. Requires the prose item's CSS.",
+      { registryDependencies: [], files: [{ path: "registry/namu/ui/article.tsx", type: "registry:ui" }] },
+    ),
+    ui(
+      "figure",
+      "Editorial figure: media + centered muted caption, optional outset (breathe past the measure) or full-bleed. Works inside .prose or standalone.",
+    ),
+    ui(
+      "pull-quote",
+      "Korean pull quote in the three editorial registers: display (centered, brand display face), rule (strong left rule), boxed (quiet panel). No italics — Hangul emphasizes by structure, not slant.",
+    ),
+    ui(
+      "reader-controls",
+      "가⁻/가⁺ reader font-size stepper: writes data-reading-scale on <html> (16/18/20/22px prose body), persists to localStorage. Client component.",
     ),
   ],
 };

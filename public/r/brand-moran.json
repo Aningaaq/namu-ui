@@ -1,0 +1,39 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "brand-moran",
+  "title": "namu brand: moran",
+  "description": "Brand identity delta, injected as [data-brand=\"moran\"] CSS (apply on <html> or any subtree; dark-mode compounds included with full slot parity). Product voice: violet accent, tightened display tracking. No new font. Non-negotiables (market axis, dark-elevation, Pretendard UI text) are untouched.",
+  "css": {
+    "[data-brand=\"moran\"]": {
+      "--primary": "#a234c7",
+      "--primary-weak": "#f8eefc",
+      "--primary-weak-foreground": "#a234c7",
+      "--primary-strong": "#8f2cb3",
+      "--primary-disabled": "#e5c3f2",
+      "--ring": "#a234c7",
+      "--accent": "#f8eefc",
+      "--accent-foreground": "#7c26a0",
+      "--chart-4": "#18a5a5",
+      "--sidebar-primary": "#a234c7",
+      "--sidebar-ring": "#a234c7",
+      "--link": "#a234c7",
+      "--tracking-heading": "-0.02em"
+    },
+    ".dark [data-brand=\"moran\"], [data-brand=\"moran\"].dark": {
+      "--primary": "#ae3dd1",
+      "--primary-weak": "rgba(174, 61, 209, 0.16)",
+      "--primary-weak-foreground": "#c983e0",
+      "--primary-strong": "#c155e5",
+      "--primary-disabled": "rgba(162, 52, 199, 0.25)",
+      "--ring": "#ae3dd1",
+      "--accent": "rgba(174, 61, 209, 0.16)",
+      "--accent-foreground": "#c983e0",
+      "--chart-4": "#2eaab2",
+      "--sidebar-primary": "#ae3dd1",
+      "--sidebar-ring": "#ae3dd1",
+      "--link": "#ae3dd1",
+      "--tracking-heading": "-0.02em"
+    }
+  },
+  "type": "registry:item"
+}

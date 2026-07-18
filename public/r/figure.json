@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "figure",
+  "title": "Figure",
+  "description": "Editorial figure: media + centered muted caption, optional outset (breathe past the measure) or full-bleed. Works inside .prose or standalone.",
+  "files": [
+    {
+      "path": "registry/namu/ui/figure.tsx",
+      "content": "import { cn } from \"@/registry/namu/lib/utils\";\n\n/**\n * Figure — image/video with a centered muted caption. Inside `.prose`\n * the spacing comes from the register; standalone usage carries its own\n * caption styling (same values).\n *\n * `outset` lets media breathe past the text measure on wide screens —\n * the classic editorial move for photography.\n */\nexport interface FigureProps extends React.ComponentProps<\"figure\"> {\n  src?: string;\n  alt?: string;\n  caption?: React.ReactNode;\n  /** true → modest outset on md+; \"full\" → viewport-wide bleed. */\n  outset?: boolean | \"full\";\n}\n\nfunction Figure({\n  className,\n  src,\n  alt = \"\",\n  caption,\n  outset,\n  children,\n  ...props\n}: FigureProps) {\n  return (\n    <figure\n      data-slot=\"figure\"\n      className={cn(\n        \"my-8\",\n        outset === true && \"md:-mx-12\",\n        outset === \"full\" &&\n          \"relative left-1/2 w-screen max-w-none -translate-x-1/2 md:px-6\",\n        className,\n      )}\n      {...props}\n    >\n      {src ? (\n        // eslint-disable-next-line @next/next/no-img-element\n        <img\n          src={src}\n          alt={alt}\n          className={cn(\"w-full\", outset !== \"full\" && \"rounded-md\")}\n        />\n      ) : (\n        children\n      )}\n      {caption && (\n        <figcaption className=\"mt-3 text-center text-[length:var(--reading-caption)] leading-[var(--reading-caption-lh)] text-prose-muted\">\n          {caption}\n        </figcaption>\n      )}\n    </figure>\n  );\n}\n\nexport { Figure };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

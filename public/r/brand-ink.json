@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "brand-ink",
+  "title": "namu brand: ink",
+  "description": "Brand identity delta, injected as [data-brand=\"ink\"] CSS (apply on <html> or any subtree; dark-mode compounds included with full slot parity). Editorial voice: warm paper, MaruBuri display, ink links. Functional blue survives on controls. Non-negotiables (market axis, dark-elevation, Pretendard UI text) are untouched.",
+  "css": {
+    "[data-brand=\"ink\"]": {
+      "--background": "#fdfcfa",
+      "--background-wash": "#f7f5f1",
+      "--card": "#fffefb",
+      "--popover": "#fffefb",
+      "--link": "#191f28",
+      "--font-heading": "\"MaruBuri\", \"RIDIBatang\", \"Noto Serif KR\", \"Nanum Myeongjo\", serif"
+    },
+    ".dark [data-brand=\"ink\"], [data-brand=\"ink\"].dark": {
+      "--background": "#17171c",
+      "--background-wash": "#101013",
+      "--card": "#202027",
+      "--popover": "#2c2c35",
+      "--link": "#ffffff",
+      "--font-heading": "\"MaruBuri\", \"RIDIBatang\", \"Noto Serif KR\", \"Nanum Myeongjo\", serif"
+    }
+  },
+  "type": "registry:item"
+}
